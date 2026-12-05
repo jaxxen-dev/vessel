@@ -64,6 +64,34 @@
     overlays = [
       (_: _: { claude-code = claude-code.packages.${system}.default; })
       age-plugin-fido2-rk.overlays.default
+      (final: prev: {
+        awscli2 =
+          (prev.awscli2.override {
+            python3 = prev.python3.override {
+              packageOverrides = _: pyPrev: {
+                awscrt = pyPrev.awscrt.overridePythonAttrs rec {
+                  version = "0.38.1";
+                  src = final.fetchPypi {
+                    pname = "awscrt";
+                    inherit version;
+                    hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
+                  };
+                };
+              };
+            };
+          }).overrideAttrs
+            (finalAttrs: _: {
+              version = "2.43.3";
+              src = final.fetchFromGitHub {
+                owner = "aws";
+                repo = "aws-cli";
+                tag = finalAttrs.version;
+                hash = "sha256-FIPn7x8ELWg4WnzfUrcldev1D6Syoq3O43irfGKAKRQ=";
+              };
+              doCheck = false;
+              doInstallCheck = false;
+            });
+      })
     ];
     pkgs = import nixpkgs {
       inherit system overlays;
