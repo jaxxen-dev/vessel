@@ -267,6 +267,21 @@
         "type": "gitlab"
       }
     },
+    "nixos-eac": {
+      "locked": {
+        "lastModified": 1796551660,
+        "narHash": "sha256-k+WEzdkZE8ibnzI6bGF/C4ePowwVKI4a3QuxvXP13KA=",
+        "owner": "jaxxen-dev",
+        "repo": "nixos-eac",
+        "rev": "aa34220b9233143cc780e053aaa16c9bbb73ee4c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jaxxen-dev",
+        "repo": "nixos-eac",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -350,6 +365,7 @@
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "lanzaboote": "lanzaboote",
+        "nixos-eac": "nixos-eac",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "rycee-addons": "rycee-addons",

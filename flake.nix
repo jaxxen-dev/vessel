@@ -13,6 +13,7 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-eac.url = "github:jaxxen-dev/nixos-eac";
     impermanence = {
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -50,6 +51,7 @@
     nixpkgs,
     disko,
     lanzaboote,
+    nixos-eac,
     impermanence,
     sops-nix,
     home-manager,
@@ -104,6 +106,7 @@
       modules = [
         disko.nixosModules.disko
         lanzaboote.nixosModules.lanzaboote
+        nixos-eac.nixosModules.default
         impermanence.nixosModules.impermanence
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager

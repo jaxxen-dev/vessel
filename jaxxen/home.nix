@@ -66,6 +66,7 @@ in {
     packages = with pkgs; [
       font.mono.package
       font.serif.package
+      epic-games-launcher
       libreoffice
       mullvad-browser
       playerctl
@@ -478,6 +479,7 @@ in {
         urgency_critical.timeout = 0;
       };
     };
+    hyprpolkitagent.enable = true;
     hyprsunset = {
       enable = true;
       settings.profile = [

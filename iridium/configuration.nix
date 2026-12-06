@@ -20,6 +20,8 @@
   };
   nixpkgs.config = {
     allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+      "epic-games-launcher"
+      "epic-games-launcher-unwrapped"
       "nvidia-persistenced"
       "nvidia-settings"
       "nvidia-x11"
@@ -122,6 +124,10 @@
         };
       };
     };
+  };
+  eac = {
+    enable = true;
+    autoEnrollKeys.enable = true;
   };
   fileSystems = {
     "/persist".neededForBoot = true;
