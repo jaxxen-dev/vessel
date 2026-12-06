@@ -22,6 +22,7 @@
     allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
       "epic-games-launcher"
       "epic-games-launcher-unwrapped"
+      "google-chrome"
       "nvidia-persistenced"
       "nvidia-settings"
       "nvidia-x11"

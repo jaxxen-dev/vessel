@@ -67,12 +67,13 @@ in {
       font.mono.package
       font.serif.package
       epic-games-launcher
+      google-chrome
       libreoffice
       mullvad-browser
       playerctl
       quickemu
+      signal-desktop
       trash-cli
-      ungoogled-chromium
       waylock
       wiremix
       wl-clipboard-rs
@@ -570,25 +571,6 @@ in {
       env = TERMCMD=${terminal.command}
       env = PATH=$PATH:${config.home.profileDirectory}/bin
     '';
-    desktopEntries = {
-      claude = {
-        name = "Claude";
-        exec = "chromium --app=https://claude.ai --name=claude";
-        categories = [
-          "Network"
-          "Utility"
-        ];
-      };
-      element = {
-        name = "Element";
-        exec = "chromium --app=https://app.element.io --name=element";
-        icon = "element-desktop";
-        categories = [
-          "Network"
-          "InstantMessaging"
-        ];
-      };
-    };
     mimeApps = {
       enable = true;
       defaultApplications = {
@@ -791,12 +773,8 @@ in {
         (kb "${mod} + P" (exec "keepassxc"))
         (kb "${mod} + G" (exec "steam"))
         (kb "${mod} + S" (exec "librewolf"))
-        (kb "${mod} + ALT + S" (exec "chromium"))
-        (kb "${mod} + M" (exec "chromium --app=https://app.element.io"))
-        (kb "${mod} + C" (exec "chromium --app=https://claude.ai"))
-        (kb "${mod} + ALT + M" (exec "${pkgs.signal-desktop}/bin/signal-desktop"))
-        (kb "${mod} + N" (exec "${terminal.command} zsh -c 'nix run nixpkgs#qbittorrent'"))
-        (kb "${mod} + T" (exec "${terminal.command} zsh -c 'nix run nixpkgs#tor-browser'"))
+        (kb "${mod} + C" (exec "google-chrome"))
+        (kb "${mod} + M" (exec "signal-desktop"))
         (kb "${mod} + R" (exec "killall rofi || rofi -show drun"))
         (kb "${mod} + A" (exec "killall wiremix || ${terminal.command} wiremix"))
         (kb "${mod} + equal" (exec ''cfg=${home}/.config/qalculate/qalc.cfg; caut=calculate_as_you_type; grep -q $caut $cfg 2>/dev/null || echo "$caut=1" >> $cfg; sed -i "s/.*$caut.*/$caut=1/" $cfg; ${terminal.command} qalc''))
