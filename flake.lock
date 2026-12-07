@@ -269,11 +269,11 @@
     },
     "nixos-eac": {
       "locked": {
-        "lastModified": 1796551660,
-        "narHash": "sha256-k+WEzdkZE8ibnzI6bGF/C4ePowwVKI4a3QuxvXP13KA=",
+        "lastModified": 1796640328,
+        "narHash": "sha256-7uw7y2JJOUlGtw+VDIPte4KFP9nnjGba/kKVuj1Z7AY=",
         "owner": "jaxxen-dev",
         "repo": "nixos-eac",
-        "rev": "aa34220b9233143cc780e053aaa16c9bbb73ee4c",
+        "rev": "001b13809092baab8384cf0b2dff3d0055a7a215",
         "type": "github"
       },
       "original": {

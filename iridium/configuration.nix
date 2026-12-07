@@ -128,7 +128,10 @@
   };
   eac = {
     enable = true;
-    autoEnrollKeys.enable = true;
+    autoEnrollKeys = {
+      enable = true;
+      allowPcr7Change = true;
+    };
   };
   fileSystems = {
     "/persist".neededForBoot = true;
