@@ -619,7 +619,6 @@ in {
     };
     userDirs = {
       enable = true;
-      createDirectories = true;
       desktop = "${home}/desktop";
       documents = "${home}/documents";
       download = "${home}/downloads";
