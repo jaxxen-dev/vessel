@@ -4,7 +4,8 @@
 name: flake update
 on:
   schedule:
-    - cron: '0 6 * * 1' # Monday 6 AM UTC
+    - cron: '0 12 * * 2' # Tuesday noon
+      timezone: 'America/Chicago'
   workflow_dispatch:
 jobs:
   update:
