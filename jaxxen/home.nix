@@ -72,6 +72,8 @@ in {
       mullvad-browser
       playerctl
       quickemu
+      reticle
+      reticle-editor
       signal-desktop
       trash-cli
       waylock

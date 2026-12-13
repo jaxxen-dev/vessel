@@ -356,6 +356,26 @@
         "type": "github"
       }
     },
+    "reticle": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796951434,
+        "narHash": "sha256-z+ycXcRYaJE098DITJezltmjhgR4xB0G3LIRf4qNlgY=",
+        "owner": "jaxxen-dev",
+        "repo": "reticle",
+        "rev": "b1c340b94fb5dd8053ee9dd9072cf93892a9c587",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jaxxen-dev",
+        "repo": "reticle",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "age-plugin-fido2-rk": "age-plugin-fido2-rk",
@@ -368,6 +388,7 @@
         "nixos-eac": "nixos-eac",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
+        "reticle": "reticle",
         "rycee-addons": "rycee-addons",
         "sops-nix": "sops-nix"
       }

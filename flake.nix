@@ -46,6 +46,10 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    reticle = {
+      url = "github:jaxxen-dev/reticle";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = inputs @ {
     nixpkgs,
@@ -59,6 +63,7 @@
     nixvim,
     claude-code,
     ccvm,
+    reticle,
     ...
   }:
   let
@@ -66,6 +71,7 @@
     overlays = [
       (_: _: { claude-code = claude-code.packages.${system}.default; })
       age-plugin-fido2-rk.overlays.default
+      reticle.overlays.default
       (final: prev: {
         awscli2 =
           (prev.awscli2.override {
