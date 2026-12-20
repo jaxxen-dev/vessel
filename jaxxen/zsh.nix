@@ -92,11 +92,12 @@ let
     ${nixShell} ${streamlinkCmd}"$url" "$af" 2>/dev/null
   '';
 
+  # 234/233 are YouTube's HLS audio formats: https://github.com/yt-dlp/yt-dlp#format-selection
   oceanFunc = mkFunc "ocean" ''
     local label="ocean"
     ${parseFlags}
     ${displayLabel}
-    ${nixShell} ${streamlinkCmd}"https://www.youtube.com/watch?v=vPhg6sc1Mk4" "$af" 2>/dev/null
+    ${nixShell} --command mpv --no-video --really-quiet --ytdl-format=234/233 ''${af:+"$af"} "https://www.youtube.com/watch?v=vPhg6sc1Mk4" 2>/dev/null
   '';
 
   # end audio
