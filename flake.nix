@@ -27,7 +27,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     age-plugin-fido2-rk = {
-      url = "gitlab:nixipi/age-plugin-fido2-rk";
+      url = "github:nixipi/age-plugin-fido2-rk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim.url = "github:nix-community/nixvim";
@@ -50,6 +50,10 @@
       url = "github:jaxxen-dev/reticle";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-awscli2 = {
+      url = "github:jaxxen-dev/nix-awscli2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = inputs @ {
     nixpkgs,
@@ -64,6 +68,7 @@
     claude-code,
     ccvm,
     reticle,
+    nix-awscli2,
     ...
   }:
   let
@@ -72,34 +77,7 @@
       (_: _: { claude-code = claude-code.packages.${system}.default; })
       age-plugin-fido2-rk.overlays.default
       reticle.overlays.default
-      (final: prev: {
-        awscli2 =
-          (prev.awscli2.override {
-            python3 = prev.python3.override {
-              packageOverrides = _: pyPrev: {
-                awscrt = pyPrev.awscrt.overridePythonAttrs rec {
-                  version = "0.38.1";
-                  src = final.fetchPypi {
-                    pname = "awscrt";
-                    inherit version;
-                    hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
-                  };
-                };
-              };
-            };
-          }).overrideAttrs
-            (finalAttrs: _: {
-              version = "2.43.3";
-              src = final.fetchFromGitHub {
-                owner = "aws";
-                repo = "aws-cli";
-                tag = finalAttrs.version;
-                hash = "sha256-FIPn7x8ELWg4WnzfUrcldev1D6Syoq3O43irfGKAKRQ=";
-              };
-              doCheck = false;
-              doInstallCheck = false;
-            });
-      })
+      nix-awscli2.overlays.default
     ];
     pkgs = import nixpkgs {
       inherit system overlays;

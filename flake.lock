@@ -13,13 +13,13 @@
         "narHash": "sha256-SqgFs1akPiJE/Fcr5a95FxwzYAyZBK0D2QT6JjaArA8=",
         "owner": "nixipi",
         "repo": "acta",
-        "rev": "21174a2bfa21698e93cfc1e2206464a15bf8126e",
-        "type": "gitlab"
+        "rev": "09d7b0db9a7ac67f885bf30860864486ad1299f6",
+        "type": "github"
       },
       "original": {
         "owner": "nixipi",
         "repo": "acta",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "age-plugin-fido2-rk": {
@@ -30,17 +30,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1793827340,
-        "narHash": "sha256-wH/9SA+4CzFqXugTXQqD4m57Nch1FVI7K/kZ5GBHilo=",
+        "lastModified": 1797757317,
+        "narHash": "sha256-Z3J6BrTeEKX49W64LpIzNAw8gp1kngr9Zik41s5Eg0k=",
         "owner": "nixipi",
         "repo": "age-plugin-fido2-rk",
-        "rev": "e74fb63044c296aa0aedbd2f78ae771dab3020c3",
-        "type": "gitlab"
+        "rev": "b361693d6cf5090121a2e2d262a719fca39f5a98",
+        "type": "github"
       },
       "original": {
         "owner": "nixipi",
         "repo": "age-plugin-fido2-rk",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "ccvm": {
@@ -245,6 +245,26 @@
         "type": "github"
       }
     },
+    "nix-awscli2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797757542,
+        "narHash": "sha256-IgzFIvbj2BQ4ZcluOidB2aTkuFvGKhrnzyWbjIpwxOI=",
+        "owner": "jaxxen-dev",
+        "repo": "nix-awscli2",
+        "rev": "aed037e008ae2bfce4d9cae44060ab86dc42eadd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jaxxen-dev",
+        "repo": "nix-awscli2",
+        "type": "github"
+      }
+    },
     "nixipi-spec": {
       "inputs": {
         "acta": "acta",
@@ -254,17 +274,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1793826436,
-        "narHash": "sha256-PIQWMcYwlKigTmUtmP8hEoC3NC3wA1DQCPqs+Z/LiPo=",
+        "lastModified": 1797757128,
+        "narHash": "sha256-DPXne7F3rmwe0AqAPaF4yEtz5A+KBe3C5v9NM8y4Ak8=",
         "owner": "nixipi",
         "repo": "nixipi-spec",
-        "rev": "2ad5a2b5e57e5948417e7f7b95051a042500b327",
-        "type": "gitlab"
+        "rev": "eb47be33817e4c9b8bb6e7dadeed455d8f67c121",
+        "type": "github"
       },
       "original": {
         "owner": "nixipi",
         "repo": "nixipi-spec",
-        "type": "gitlab"
+        "type": "github"
       }
     },
     "nixos-eac": {
@@ -385,6 +405,7 @@
         "home-manager": "home-manager",
         "impermanence": "impermanence",
         "lanzaboote": "lanzaboote",
+        "nix-awscli2": "nix-awscli2",
         "nixos-eac": "nixos-eac",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
