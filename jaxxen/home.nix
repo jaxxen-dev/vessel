@@ -43,7 +43,7 @@ in {
     sessionVariables = {
       NIXOS_OZONE_WL = "1";
       PIPEWIRE_LATENCY = "96/48000";
-      SOPS_AGE_KEY = "AGE-PLUGIN-FIDO2-RK-1PE25CT";
+      SOPS_AGE_KEY = "AGE-PLUGIN-FIDO2-RK-1PE25CT"; # not a leak: a constant that selects age-plugin-fido2-rk, not a secret
       WINE_FULLSCREEN_FSR = "1";
     };
     pointerCursor = {

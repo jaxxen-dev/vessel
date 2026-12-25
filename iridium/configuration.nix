@@ -300,7 +300,38 @@
       enable = true;
       enableExcludeWrapper = false;
     };
-    pipewire.enable = true;
+    pipewire = {
+      enable = true;
+      alsa = {
+        enable = true;
+        support32Bit = true;
+      };
+      extraConfig = {
+        pipewire."10-sample-rates"."context.properties"."default.clock.allowed-rates" = [
+          44100
+          48000
+          88200
+          96000
+          176400
+          192000
+        ];
+        pipewire."10-resample"."stream.properties"."resample.quality" = 10;
+        pipewire-pulse."10-resample"."stream.properties"."resample.quality" = 10;
+        pipewire-pulse."10-latency"."pulse.properties" = {
+          "pulse.default.req" = "256/48000";
+          "pulse.min.quantum" = "128/48000";
+        };
+      };
+      wireplumber.extraConfig."10-no-suspend"."monitor.alsa.rules" = [
+        {
+          matches = [
+            { "node.name" = "~alsa_input.*"; }
+            { "node.name" = "~alsa_output.*"; }
+          ];
+          actions.update-props."session.suspend-timeout-seconds" = 0;
+        }
+      ];
+    };
     resolved = {
       enable = true;
       settings.Resolve = {
@@ -326,6 +357,8 @@
   environment = {
     binsh = "${pkgs.dash}/bin/dash";
     systemPackages = with pkgs; [
+      age-plugin-fido2-rk
+      alsa-utils
       qemu_kvm
       sbctl
     ];
