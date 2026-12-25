@@ -262,6 +262,21 @@
         vulkan-validation-layers
       ];
     };
+    bluetooth = {
+      enable = true;
+      powerOnBoot = false;
+      settings = {
+        General = {
+          ControllerMode = "le";
+          Privacy = "device";
+        };
+        LE = {
+          MinConnectionInterval = 7;
+          MaxConnectionInterval = 9;
+          ConnectionLatency = 0;
+        };
+      };
+    };
   };
   # powerManagement.cpuFreqGovernor = "performance";
   security = {
@@ -320,15 +335,18 @@
           "pulse.min.quantum" = "128/48000";
         };
       };
-      wireplumber.extraConfig."10-no-suspend"."monitor.alsa.rules" = [
-        {
-          matches = [
-            { "node.name" = "~alsa_input.*"; }
-            { "node.name" = "~alsa_output.*"; }
-          ];
-          actions.update-props."session.suspend-timeout-seconds" = 0;
-        }
-      ];
+      wireplumber.extraConfig = {
+        "10-no-suspend"."monitor.alsa.rules" = [
+          {
+            matches = [
+              { "node.name" = "~alsa_input.*"; }
+              { "node.name" = "~alsa_output.*"; }
+            ];
+            actions.update-props."session.suspend-timeout-seconds" = 0;
+          }
+        ];
+        "10-no-bluetooth-audio"."wireplumber.profiles".main."monitor.bluez" = "disabled";
+      };
     };
     resolved = {
       enable = true;

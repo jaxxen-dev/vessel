@@ -66,6 +66,32 @@ in {
     packages = with pkgs; [
       font.mono.package
       font.serif.package
+      (writeShellApplication {
+        name = "bt";
+        runtimeInputs = [
+          bluez
+          libnotify
+          util-linux
+        ];
+        text = ''
+          if bluetoothctl show | grep -q "Powered: yes"; then
+            bluetoothctl power off >/dev/null
+            rfkill block bluetooth
+            notify-send -a Bluetooth "Bluetooth is off"
+            exit
+          fi
+          rfkill unblock bluetooth
+          for _ in 1 2 3 4 5 6; do
+            if bluetoothctl power on >/dev/null 2>&1; then
+              notify-send -a Bluetooth "Bluetooth is on"
+              exit
+            fi
+            sleep 0.5
+          done
+          notify-send -a Bluetooth -u critical "Bluetooth didn't turn on"
+          exit 1
+        '';
+      })
       epic-games-launcher
       google-chrome
       libreoffice
@@ -771,6 +797,7 @@ in {
         (kb "${mod} + E" (exec "${terminal.command} zsh -c yazi"))
         (kb "${mod} + V" (exec "${terminal.command} zsh -c nvim"))
         (kb "${mod} + B" (exec "${terminal.command} zsh -c btm"))
+        (kb "${mod} + ALT + B" (exec "bt"))
         (kb "${mod} + P" (exec "keepassxc"))
         (kb "${mod} + G" (exec "steam"))
         (kb "${mod} + S" (exec "librewolf"))
