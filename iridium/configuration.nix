@@ -315,8 +315,6 @@
           176400
           192000
         ];
-        pipewire."10-resample"."stream.properties"."resample.quality" = 10;
-        pipewire-pulse."10-resample"."stream.properties"."resample.quality" = 10;
         pipewire-pulse."10-latency"."pulse.properties" = {
           "pulse.default.req" = "256/48000";
           "pulse.min.quantum" = "128/48000";
