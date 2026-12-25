@@ -51,7 +51,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-awscli2 = {
-      url = "github:jaxxen-dev/nix-awscli2";
+      url = "github:nixipi/nix-awscli2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -252,15 +252,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797757542,
-        "narHash": "sha256-IgzFIvbj2BQ4ZcluOidB2aTkuFvGKhrnzyWbjIpwxOI=",
-        "owner": "jaxxen-dev",
+        "lastModified": 1798152435,
+        "narHash": "sha256-BY34ZuW5b4Q075GjstHEa9c1+OeqJYmx7uiG6yJAQUA=",
+        "owner": "nixipi",
         "repo": "nix-awscli2",
-        "rev": "aed037e008ae2bfce4d9cae44060ab86dc42eadd",
+        "rev": "97e962ca48c0263f28f97ef7834c12b1136c68ea",
         "type": "github"
       },
       "original": {
-        "owner": "jaxxen-dev",
+        "owner": "nixipi",
         "repo": "nix-awscli2",
         "type": "github"
       }
