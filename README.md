@@ -4,6 +4,10 @@
 
 # vessel
 
+> [!IMPORTANT]
+> vessel continues as [shipyard](https://github.com/jaxxen-dev/shipyard), with its history, now for
+> a desktop and a laptop. This repository is archived.
+
 ---
 
 ## Installation
